@@ -1,0 +1,32 @@
+# AVL Tree Tests
+
+This folder contains automated tests for the AVL Tree implementation.
+
+## Test Files
+
+- test_rotations.c: Tests LL, RR, LR and RL rotations.
+- test_deletion.c: Tests AVL deletion operations.
+
+## Compile Rotation Tests
+
+```bash
+gcc -Wall -Wextra -std=c11 tests/test_rotations.c avl.c -o test_rotations
+```
+
+## Run
+
+```bash
+./test_rotations
+```
+
+## Compile Deletion Tests
+
+```bash
+gcc -Wall -Wextra -std=c11 tests/test_deletion.c avl.c -o test_deletion
+```
+
+## Run
+
+```bash
+./test_deletion
+```

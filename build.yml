@@ -16,18 +16,25 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install GCC
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc
+        run: sudo apt-get update && sudo apt-get install -y gcc
 
-      - name: Compile AVL Tree
-        run: |
-          gcc -Wall -Wextra -std=c11 main.c avl.c -o avl_tree
+      - name: Compile Main Program
+        run: gcc -Wall -Wextra -Werror -std=c11 main.c avl.c -o avl_tree
 
-      - name: Compile Test Program
-        run: |
-          gcc -Wall -Wextra -std=c11 test_avl.c avl.c -o test_avl
+      - name: Compile Main Tests
+        run: gcc -Wall -Wextra -Werror -std=c11 test_avl.c avl.c -o test_avl
 
-      - name: Run AVL Tests
-        run: |
-          ./test_avl
+      - name: Run Main Tests
+        run: ./test_avl
+
+      - name: Compile Rotation Tests
+        run: gcc -Wall -Wextra -Werror -std=c11 tests/test_rotations.c avl.c -o test_rotations
+
+      - name: Run Rotation Tests
+        run: ./test_rotations
+
+      - name: Compile Deletion Tests
+        run: gcc -Wall -Wextra -Werror -std=c11 tests/test_deletion.c avl.c -o test_deletion
+
+      - name: Run Deletion Tests
+        run: ./test_deletion

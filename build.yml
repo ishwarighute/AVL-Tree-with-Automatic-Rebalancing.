@@ -1,0 +1,33 @@
+name: AVL Tree Build and Test
+
+on:
+  push:
+    branches: [main, master]
+
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install GCC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc
+
+      - name: Compile AVL Tree
+        run: |
+          gcc -Wall -Wextra -std=c11 main.c avl.c -o avl_tree
+
+      - name: Compile Test Program
+        run: |
+          gcc -Wall -Wextra -std=c11 test_avl.c avl.c -o test_avl
+
+      - name: Run AVL Tests
+        run: |
+          ./test_avl
